@@ -10,6 +10,7 @@ import { Explainer } from './components/Explainer';
 import { Reminder } from './components/Reminder';
 import { Footer } from './components/Footer';
 import { lagosToday, upcoming } from './lib/marketDays';
+import { HOW_IT_WORKS_HASH, scrollToHowItWorks } from './lib/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -19,13 +20,12 @@ const TITLES: Record<string, string> = {
   '/': 'Itam Market',
   '/dates': 'Dates — Itam Market',
   '/categories': 'Categories — Itam Market',
-  '/how-it-works': 'How the rotation works — Itam Market',
   '/visit': 'Get notified — Itam Market',
 };
 
 export default function App() {
   const [nowMs, setNowMs] = useState(() => Date.now());
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
     const id = window.setInterval(() => setNowMs(Date.now()), 1000);
@@ -33,9 +33,14 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
     document.title = TITLES[pathname] ?? 'Itam Market';
-  }, [pathname]);
+    if (pathname === '/' && hash === HOW_IT_WORKS_HASH) {
+      /* Land on the explainer (from another page or the old route). */
+      requestAnimationFrame(() => scrollToHowItWorks('instant' as ScrollBehavior));
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
 
   /* Editorial scroll reveals per page. gsap.from only, so content is
      fully visible if GSAP never runs; skipped for reduced motion. */
@@ -43,7 +48,7 @@ export default function App() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       gsap.utils
-        .toArray<HTMLElement>('.date-row, .cat, .seq li, .cal-grid, .remind-grid, footer .f-date')
+        .toArray<HTMLElement>('.date-row, .cat, .rot > div, .rot-close, .cal-grid, .remind-grid, footer .f-date')
         .forEach((el) => {
           gsap.from(el, {
             opacity: 0,
@@ -67,10 +72,10 @@ export default function App() {
       <Header nowMs={nowMs} />
       <main>
         <Routes>
-          <Route path="/" element={<><HeroOrbit next={next} ringDays={list.slice(1)} isToday={isToday} nowMs={nowMs} /><Statement /></>} />
+          <Route path="/" element={<><HeroOrbit next={next} ringDays={list.slice(1)} isToday={isToday} nowMs={nowMs} /><Statement /><Explainer /></>} />
           <Route path="/dates" element={<><DatesIndex days={list.slice(0, 8)} today={today} isToday={isToday} /><Calendar today={today} /></>} />
           <Route path="/categories" element={<Categories />} />
-          <Route path="/how-it-works" element={<Explainer />} />
+          <Route path="/how-it-works" element={<Navigate to="/#how-it-works" replace />} />
           <Route path="/visit" element={<Reminder />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { lagosNow, pad } from '../lib/marketDays';
 import { Hamburger } from './reactbits/Hamburger';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { scrollToHowItWorks } from '../lib/navigation';
 
 export function Header({ nowMs }: { nowMs: number }) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const timer = useRef<number | undefined>(undefined);
+  const { pathname } = useLocation();
 
   const ln = lagosNow(nowMs);
   const clock = `${pad(ln.getUTCHours())}:${pad(ln.getUTCMinutes())}:${pad(ln.getUTCSeconds())} WAT`;
@@ -62,7 +64,7 @@ export function Header({ nowMs }: { nowMs: number }) {
               <NavLink to="/" end onClick={closeMenu} className={({isActive}) => isActive ? 'active' : undefined}>Home</NavLink>
               <NavLink to="/dates" onClick={closeMenu} className={({isActive}) => isActive ? 'active' : undefined}>Dates</NavLink>
               <NavLink to="/categories" onClick={closeMenu} className={({isActive}) => isActive ? 'active' : undefined}>Categories</NavLink>
-              <NavLink to="/how-it-works" onClick={closeMenu} className={({isActive}) => isActive ? 'active' : undefined}>How it works</NavLink>
+              <Link to="/#how-it-works" onClick={() => { closeMenu(); if (pathname === '/') scrollToHowItWorks(); }}>How it works</Link>
               <NavLink to="/visit" onClick={closeMenu} className={({isActive}) => isActive ? 'active' : undefined}>Get notified</NavLink>
             </nav>
             <div className="menu-meta">

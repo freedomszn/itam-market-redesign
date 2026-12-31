@@ -1,7 +1,7 @@
 import { BlurText } from './reactbits/BlurText';
 export function Explainer() {
   return (
-    <section id="visit">
+    <section id="how-it-works">
       <div className="sec-head"><BlurText text={"How the\nrotation works"} /></div>
       <div className="rot">
         <div>

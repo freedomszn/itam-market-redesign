@@ -1,7 +1,8 @@
 import { MONTHS, WEEKDAYS } from '../lib/marketDays';
 import type { MarketDay } from '../lib/marketDays';
 import { RiArrowUpLine } from '@remixicon/react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { scrollToHowItWorks } from '../lib/navigation';
 
 interface FooterProps {
   next: MarketDay;
@@ -10,6 +11,7 @@ interface FooterProps {
 
 export function Footer({ next, isToday }: FooterProps) {
   const nd = new Date(next.display);
+  const { pathname } = useLocation();
   return (
     <footer>
       <div className="f-top">
@@ -35,7 +37,7 @@ export function Footer({ next, isToday }: FooterProps) {
       <nav className="f-nav" aria-label="Footer">
         <Link to="/dates">Dates</Link>
         <Link to="/categories">Categories</Link>
-        <Link to="/how-it-works">How it works</Link>
+        <Link to="/#how-it-works" onClick={() => { if (pathname === '/') scrollToHowItWorks(); }}>How it works</Link>
         <Link to="/visit">Get notified</Link>
       </nav>
 
