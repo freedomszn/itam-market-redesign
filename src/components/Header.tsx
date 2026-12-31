@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { lagosNow, pad } from '../lib/marketDays';
+import { RiCloseLine, RiMenuLine } from '@remixicon/react';
 
 export function Header({ nowMs }: { nowMs: number }) {
   const [open, setOpen] = useState(false);
@@ -40,6 +41,7 @@ export function Header({ nowMs }: { nowMs: number }) {
           aria-controls="menu"
           onClick={toggleMenu}
         >
+          {open ? <RiCloseLine className="ri" size="1.15em" aria-hidden /> : <RiMenuLine className="ri" size="1.15em" aria-hidden />}
           {open ? 'Close' : 'Menu'}
         </button>
       </div>

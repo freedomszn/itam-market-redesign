@@ -1,5 +1,6 @@
 import { MONTHS, WEEKDAYS } from '../lib/marketDays';
 import type { MarketDay } from '../lib/marketDays';
+import { RiArrowUpLine, RiNotification3Line } from '@remixicon/react';
 
 interface FooterProps {
   next: MarketDay;
@@ -34,15 +35,15 @@ export function Footer({ next, isToday }: FooterProps) {
         </div>
         <div>
           <h4>Follow</h4>
-          <a href="#notified">Get notified</a>
+          <a href="#notified"><RiNotification3Line className="ri" size="1.1em" aria-hidden />Get notified</a>
           <a href="https://itammarket.vercel.app" target="_blank" rel="noopener">Current Itam Market site</a>
-          <a href="#next">Back to top</a>
+          <a href="#next">Back to top<RiArrowUpLine className="ri" size="1.1em" aria-hidden /></a>
         </div>
       </div>
 
       <div className="f-bottom">
         <span>Itam Market preview. Dates calculated from the eight-day cycle, Sundays skipped.</span>
-        <a href="#next">Back to top</a>
+        <a href="#next">Back to top<RiArrowUpLine className="ri" size="1.1em" aria-hidden /></a>
       </div>
     </footer>
   );

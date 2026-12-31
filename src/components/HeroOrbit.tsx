@@ -11,6 +11,7 @@ import {
 import type { MarketDay } from '../lib/marketDays';
 import gsap from 'gsap';
 import { Magnet } from './reactbits/Magnet';
+import { RiCalendarLine, RiNotification3Line } from '@remixicon/react';
 
 const ORBIT_PHOTOS = [
   '/images/orbit-01.jpg',
@@ -148,8 +149,8 @@ export function HeroOrbit({ next, ringDays, isToday, nowMs }: HeroOrbitProps) {
           {countdownText(next, isToday, nowMs)}
         </p>
         <div className="hero-links">
-          <Magnet><a className="u-link" href="#dates">See dates</a></Magnet>
-          <Magnet><a className="u-link" href="#notified">Get notified</a></Magnet>
+          <Magnet><a className="u-link" href="#dates"><RiCalendarLine className="ri" size="1.1em" aria-hidden />See dates</a></Magnet>
+          <Magnet><a className="u-link" href="#notified"><RiNotification3Line className="ri" size="1.1em" aria-hidden />Get notified</a></Magnet>
         </div>
       </div>
     </div>

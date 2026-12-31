@@ -9,6 +9,7 @@ import {
   pad,
 } from '../lib/marketDays';
 import type { MarketDay } from '../lib/marketDays';
+import { RiArrowRightUpLine } from '@remixicon/react';
 
 function downloadIcs(event: MouseEvent, day: MarketDay) {
   event.preventDefault();
@@ -61,7 +62,7 @@ export function DatesIndex({ days, today, isToday }: DatesIndexProps) {
                 aria-label={`Add ${formatLong(c.display)} to calendar`}
                 onClick={(event) => downloadIcs(event, c)}
               >
-                Add to calendar
+                Add to calendar<RiArrowRightUpLine className="ri" size="1.1em" aria-hidden />
               </a>
             </div>
           );

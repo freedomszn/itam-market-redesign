@@ -1,6 +1,7 @@
 import { BlurText } from './reactbits/BlurText';
 import { useState } from 'react';
 import { MONTHS, marketDaysInMonth } from '../lib/marketDays';
+import { RiArrowLeftLine, RiArrowRightLine } from '@remixicon/react';
 
 interface CalendarProps {
   today: number;
@@ -37,14 +38,14 @@ export function Calendar({ today }: CalendarProps) {
       <div className="cal-top">
         <h3 className="cal-month" key={`${year}-${month}`}>{MONTHS[month]} {year}</h3>
         <div className="cal-nav">
-          <button type="button" onClick={() => move(-1)}>Previous month</button>
+          <button type="button" onClick={() => move(-1)}><RiArrowLeftLine className="ri" size="1.1em" aria-hidden />Previous month</button>
           <button
             type="button"
             onClick={() => setView({ year: td.getUTCFullYear(), month: td.getUTCMonth() })}
           >
             Today
           </button>
-          <button type="button" onClick={() => move(1)}>Next month</button>
+          <button type="button" onClick={() => move(1)}>Next month<RiArrowRightLine className="ri" size="1.1em" aria-hidden /></button>
         </div>
       </div>
       <div className={dir < 0 ? 'cal-grid cal-in-left' : 'cal-grid cal-in-right'} key={`${year}-${month}`} role="grid" aria-label="Market day calendar">
