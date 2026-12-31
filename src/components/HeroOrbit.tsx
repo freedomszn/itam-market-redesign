@@ -158,8 +158,8 @@ export function HeroOrbit({ next, ringDays, isToday, nowMs }: HeroOrbitProps) {
       </div>
       <div className="hero-meta">
         <div className="hero-links">
-          <Magnet><Link className="u-link" to="/dates"><RiCalendarLine className="ri" size="1.1em" aria-hidden />See dates</Link></Magnet>
-          <Magnet><Link className="u-link" to="/visit"><RiNotification3Line className="ri" size="1.1em" aria-hidden />Get notified</Link></Magnet>
+          <Magnet><Link className="u-link" to="/dates">See dates<RiCalendarLine className="ri" size="1.1em" aria-hidden /></Link></Magnet>
+          <Magnet><Link className="u-link" to="/visit">Get notified<RiNotification3Line className="ri" size="1.1em" aria-hidden /></Link></Magnet>
         </div>
       </div>
     </div>
