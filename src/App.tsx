@@ -9,7 +9,7 @@ import { Categories } from './components/Categories';
 import { Explainer } from './components/Explainer';
 import { Reminder } from './components/Reminder';
 import { Footer } from './components/Footer';
-import { lagosToday, upcoming } from './lib/marketDays';
+import { formatLong, lagosToday, parseMarketDateParam, upcoming, visitPath } from './lib/marketDays';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -34,7 +34,14 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = TITLES[pathname] ?? 'Itam Market';
+    const visitDay = pathname.startsWith('/visit/')
+      ? parseMarketDateParam(pathname.slice('/visit/'.length))
+      : null;
+    document.title = visitDay
+      ? `Get notified — ${formatLong(visitDay.display)} — Itam Market`
+      : pathname.startsWith('/visit/')
+        ? 'Not a market day — Itam Market'
+        : TITLES[pathname] ?? 'Itam Market';
   }, [pathname]);
 
   /* Editorial scroll reveals per page. gsap.from only, so content is
@@ -43,7 +50,7 @@ export default function App() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       gsap.utils
-        .toArray<HTMLElement>('.date-row, .cat, .seq li, .cal-grid, .remind-grid, footer .f-date')
+        .toArray<HTMLElement>('.date-row, .cat, .seq li, .cal-grid, .visit-head, .remind-grid, .visit-switch, footer .f-date')
         .forEach((el) => {
           gsap.from(el, {
             opacity: 0,
@@ -64,14 +71,15 @@ export default function App() {
 
   return (
     <>
-      <Header nowMs={nowMs} />
+      <Header nowMs={nowMs} next={next} />
       <main>
         <Routes>
           <Route path="/" element={<><HeroOrbit next={next} ringDays={list.slice(1)} isToday={isToday} nowMs={nowMs} /><Statement /></>} />
           <Route path="/dates" element={<><DatesIndex days={list.slice(0, 8)} today={today} isToday={isToday} /><Calendar today={today} /></>} />
           <Route path="/categories" element={<Categories />} />
           <Route path="/how-it-works" element={<Explainer />} />
-          <Route path="/visit" element={<Reminder />} />
+          <Route path="/visit" element={<Navigate to={visitPath(next)} replace />} />
+          <Route path="/visit/:date" element={<Reminder next={next} days={list.slice(0, 8)} today={today} nowMs={nowMs} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

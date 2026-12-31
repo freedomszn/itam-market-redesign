@@ -7,9 +7,11 @@ import {
   icsFilename,
   icsFor,
   pad,
+  visitPath,
 } from '../lib/marketDays';
 import type { MarketDay } from '../lib/marketDays';
-import { RiArrowRightUpLine } from '@remixicon/react';
+import { RiArrowRightUpLine, RiNotification3Line } from '@remixicon/react';
+import { Link } from 'react-router-dom';
 
 function downloadIcs(event: MouseEvent, day: MarketDay) {
   event.preventDefault();
@@ -56,14 +58,23 @@ export function DatesIndex({ days, today, isToday }: DatesIndexProps) {
                     ` · Shifted from Sunday ${formatShort(c.underlying).split(' ').slice(1).join(' ')}`}
                 </div>
               </div>
-              <a
-                className="u-link"
-                href="#"
-                aria-label={`Add ${formatLong(c.display)} to calendar`}
-                onClick={(event) => downloadIcs(event, c)}
-              >
-                Add to calendar<RiArrowRightUpLine className="ri" size="1.1em" aria-hidden />
-              </a>
+              <div className="date-actions">
+                <a
+                  className="u-link"
+                  href="#"
+                  aria-label={`Add ${formatLong(c.display)} to calendar`}
+                  onClick={(event) => downloadIcs(event, c)}
+                >
+                  Add to calendar<RiArrowRightUpLine className="ri" size="1.1em" aria-hidden />
+                </a>
+                <Link
+                  className="u-link"
+                  to={visitPath(c)}
+                  aria-label={`Get notified before ${formatLong(c.display)}`}
+                >
+                  Get notified<RiNotification3Line className="ri" size="1.1em" aria-hidden />
+                </Link>
+              </div>
             </div>
           );
         })}
