@@ -178,10 +178,10 @@ export function HeroOrbit({ next, ringDays, isToday, nowMs }: HeroOrbitProps) {
             aria-label={countdownText(next, isToday, nowMs)}
           >
             <span aria-hidden="true" className="cd-animated">
-              <CountdownGroup value={cd.d} /><span className="cd-sep">:</span>
-              <CountdownGroup value={cd.h} /><span className="cd-sep">:</span>
-              <CountdownGroup value={cd.m} /><span className="cd-sep">:</span>
-              <CountdownGroup value={cd.s} />
+              <CountdownGroup value={cd.d} /><span className="cd-unit">d</span><span className="cd-sep">:</span>
+              <CountdownGroup value={cd.h} /><span className="cd-unit">h</span><span className="cd-sep">:</span>
+              <CountdownGroup value={cd.m} /><span className="cd-unit">m</span><span className="cd-sep">:</span>
+              <CountdownGroup value={cd.s} /><span className="cd-unit">s</span>
             </span>
           </p>
         </div>
