@@ -12,6 +12,7 @@ import type { MarketDay } from '../lib/marketDays';
 import gsap from 'gsap';
 import { Magnet } from './reactbits/Magnet';
 import { RiCalendarLine, RiNotification3Line } from '@remixicon/react';
+import { Link } from 'react-router-dom';
 
 const ORBIT_PHOTOS = [
   '/images/orbit-01.jpg',
@@ -118,10 +119,10 @@ export function HeroOrbit({ next, ringDays, isToday, nowMs }: HeroOrbitProps) {
       >
         <div className="ring">
           {ringDays.slice(0, count).map((c, i) => (
-            <a
+            <Link
               key={c.display}
               className="orbit-item"
-              href="#dates"
+              to="/dates"
               style={{ '--a': `${-90 + (i * 360) / count}deg` } as CSSProperties}
               aria-label={`Market day ${formatLong(c.display)}, see upcoming dates`}
             >
@@ -132,7 +133,7 @@ export function HeroOrbit({ next, ringDays, isToday, nowMs }: HeroOrbitProps) {
                   <span>{formatOrbit(c.display)}</span>
                 </span>
               </span>
-            </a>
+            </Link>
           ))}
         </div>
         <div className="centre">
@@ -149,8 +150,8 @@ export function HeroOrbit({ next, ringDays, isToday, nowMs }: HeroOrbitProps) {
           {countdownText(next, isToday, nowMs)}
         </p>
         <div className="hero-links">
-          <Magnet><a className="u-link" href="#dates"><RiCalendarLine className="ri" size="1.1em" aria-hidden />See dates</a></Magnet>
-          <Magnet><a className="u-link" href="#notified"><RiNotification3Line className="ri" size="1.1em" aria-hidden />Get notified</a></Magnet>
+          <Magnet><Link className="u-link" to="/dates"><RiCalendarLine className="ri" size="1.1em" aria-hidden />See dates</Link></Magnet>
+          <Magnet><Link className="u-link" to="/visit"><RiNotification3Line className="ri" size="1.1em" aria-hidden />Get notified</Link></Magnet>
         </div>
       </div>
     </div>

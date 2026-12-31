@@ -1,6 +1,7 @@
 import { MONTHS, WEEKDAYS } from '../lib/marketDays';
 import type { MarketDay } from '../lib/marketDays';
 import { RiArrowUpLine, RiNotification3Line } from '@remixicon/react';
+import { Link } from 'react-router-dom';
 
 interface FooterProps {
   next: MarketDay;
@@ -22,28 +23,28 @@ export function Footer({ next, isToday }: FooterProps) {
       <div className="f-cols">
         <div>
           <h4>Visit</h4>
-          <a href="#visit">How the rotation works</a>
-          <a href="#calendar">Calendar</a>
+          <Link to="/how-it-works">How the rotation works</Link>
+          <Link to="/dates">Calendar</Link>
           <span>Sundays skipped</span>
         </div>
         <div>
           <h4>Categories</h4>
-          <a href="#categories">Fresh produce</a>
-          <a href="#categories">Cooked food</a>
-          <a href="#categories">Crafts and household</a>
-          <a href="#categories">Services</a>
+          <Link to="/categories">Fresh produce</Link>
+          <Link to="/categories">Cooked food</Link>
+          <Link to="/categories">Crafts and household</Link>
+          <Link to="/categories">Services</Link>
         </div>
         <div>
           <h4>Follow</h4>
-          <a href="#notified"><RiNotification3Line className="ri" size="1.1em" aria-hidden />Get notified</a>
+          <Link to="/visit"><RiNotification3Line className="ri" size="1.1em" aria-hidden />Get notified</Link>
           <a href="https://itammarket.vercel.app" target="_blank" rel="noopener">Current Itam Market site</a>
-          <a href="#next">Back to top<RiArrowUpLine className="ri" size="1.1em" aria-hidden /></a>
+          <button type="button" className="to-top" onClick={() => window.scrollTo({top:0,behavior:'smooth'})}>Back to top<RiArrowUpLine className="ri" size="1.1em" aria-hidden /></button>
         </div>
       </div>
 
       <div className="f-bottom">
         <span>Itam Market preview. Dates calculated from the eight-day cycle, Sundays skipped.</span>
-        <a href="#next">Back to top<RiArrowUpLine className="ri" size="1.1em" aria-hidden /></a>
+        <button type="button" className="to-top" onClick={() => window.scrollTo({top:0,behavior:'smooth'})}>Back to top<RiArrowUpLine className="ri" size="1.1em" aria-hidden /></button>
       </div>
     </footer>
   );

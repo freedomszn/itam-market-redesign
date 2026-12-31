@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { HeroOrbit } from './components/HeroOrbit';
 import { Statement } from './components/Statement';
@@ -14,16 +15,30 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const TITLES: Record<string, string> = {
+  '/': 'Itam Market',
+  '/dates': 'Dates — Itam Market',
+  '/categories': 'Categories — Itam Market',
+  '/how-it-works': 'How the rotation works — Itam Market',
+  '/visit': 'Get notified — Itam Market',
+};
+
 export default function App() {
   const [nowMs, setNowMs] = useState(() => Date.now());
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const id = window.setInterval(() => setNowMs(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, []);
 
-  /* Editorial scroll reveals. gsap.from only, so content is fully
-     visible if GSAP never runs; skipped for reduced motion. */
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.title = TITLES[pathname] ?? 'Itam Market';
+  }, [pathname]);
+
+  /* Editorial scroll reveals per page. gsap.from only, so content is
+     fully visible if GSAP never runs; skipped for reduced motion. */
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
@@ -40,7 +55,7 @@ export default function App() {
         });
     });
     return () => ctx.revert();
-  }, []);
+  }, [pathname]);
 
   const today = lagosToday(nowMs);
   const list = useMemo(() => upcoming(11, today), [today]);
@@ -51,13 +66,14 @@ export default function App() {
     <>
       <Header nowMs={nowMs} />
       <main>
-        <HeroOrbit next={next} ringDays={list.slice(1)} isToday={isToday} nowMs={nowMs} />
-        <Statement />
-        <DatesIndex days={list.slice(0, 8)} today={today} isToday={isToday} />
-        <Calendar today={today} />
-        <Categories />
-        <Explainer />
-        <Reminder />
+        <Routes>
+          <Route path="/" element={<><HeroOrbit next={next} ringDays={list.slice(1)} isToday={isToday} nowMs={nowMs} /><Statement /></>} />
+          <Route path="/dates" element={<><DatesIndex days={list.slice(0, 8)} today={today} isToday={isToday} /><Calendar today={today} /></>} />
+          <Route path="/categories" element={<Categories />} />
+          <Route path="/how-it-works" element={<Explainer />} />
+          <Route path="/visit" element={<Reminder />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
       <Footer next={next} isToday={isToday} />
     </>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { lagosNow, pad } from '../lib/marketDays';
 import { Hamburger } from './reactbits/Hamburger';
+import { Link, NavLink } from 'react-router-dom';
 
 export function Header({ nowMs }: { nowMs: number }) {
   const [open, setOpen] = useState(false);
@@ -40,9 +41,9 @@ export function Header({ nowMs }: { nowMs: number }) {
   return (
     <header>
       <div className="bar">
-        <a className="wordmark" href="#next" aria-label="Itam Market">
+        <Link className="wordmark" to="/" aria-label="Itam Market home">
           <img src="/logo-green.png" alt="" />
-        </a>
+        </Link>
         <button
           id="menuBtn"
           type="button"
@@ -58,11 +59,11 @@ export function Header({ nowMs }: { nowMs: number }) {
         <div className="menu-inner">
           <div className="menu-body">
             <nav aria-label="Page">
-              <a href="#next" onClick={closeMenu}>Next market</a>
-              <a href="#dates" onClick={closeMenu}>Dates</a>
-              <a href="#categories" onClick={closeMenu}>Categories</a>
-              <a href="#visit" onClick={closeMenu}>Visit</a>
-              <a href="#notified" onClick={closeMenu}>Get notified</a>
+              <NavLink to="/" end onClick={closeMenu} className={({isActive}) => isActive ? 'active' : undefined}>Home</NavLink>
+              <NavLink to="/dates" onClick={closeMenu} className={({isActive}) => isActive ? 'active' : undefined}>Dates</NavLink>
+              <NavLink to="/categories" onClick={closeMenu} className={({isActive}) => isActive ? 'active' : undefined}>Categories</NavLink>
+              <NavLink to="/how-it-works" onClick={closeMenu} className={({isActive}) => isActive ? 'active' : undefined}>How it works</NavLink>
+              <NavLink to="/visit" onClick={closeMenu} className={({isActive}) => isActive ? 'active' : undefined}>Get notified</NavLink>
             </nav>
             <div className="menu-meta">
               <div>Uyo, Akwa Ibom</div>
