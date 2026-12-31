@@ -98,12 +98,12 @@ main{padding:0 var(--pad);overflow-x:clip}
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;padding:0 17%;
 }
-.today-label{color:var(--grey);font-size:clamp(14px,2.2cqw,17px);margin:0 0 14px}
+.today-label{color:var(--grey);font-size:clamp(12.6px,1.98cqw,15.3px);margin:0 0 14px}
 h1{margin:0;font-weight:500;letter-spacing:-.04em;line-height:.98;font-size:9.2cqw}
 h1 span{display:block}
 .countdown-numbers{
   color:var(--green);font-weight:500;margin:22px 0 0;
-  font-size:clamp(19px,2.8cqw,28px);line-height:1;letter-spacing:.06em;
+  font-size:clamp(17.1px,2.52cqw,25.2px);line-height:1;letter-spacing:.06em;
   font-variant-numeric:tabular-nums;white-space:nowrap;
 }
 .countdown-numbers .cd-sep{color:var(--faint);margin:0 .32em;font-weight:400}
@@ -115,7 +115,7 @@ h1 span{display:block}
   .centre{padding:0 18%}
   h1{font-size:8.4cqw}
   .today-label{margin-bottom:10px}
-  .countdown-numbers{margin-top:16px;font-size:17px;letter-spacing:.04em}
+  .countdown-numbers{margin-top:16px;font-size:15.3px;letter-spacing:.04em}
 }
 
 
