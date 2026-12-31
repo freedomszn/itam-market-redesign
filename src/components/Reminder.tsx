@@ -1,3 +1,4 @@
+import { BlurText } from './reactbits/BlurText';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 
@@ -19,7 +20,7 @@ export function Reminder() {
 
   return (
     <section id="notified">
-      <div className="sec-head"><h2>Get notified<br />before market day</h2></div>
+      <div className="sec-head"><BlurText text={"Get notified\nbefore market day"} /></div>
       <div className="remind-grid">
         <p className="remind-copy">
           <strong>This is a preview.</strong> Reminders are not live yet, so nothing you enter here is sent or saved.

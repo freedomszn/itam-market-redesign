@@ -1,3 +1,4 @@
+import { BlurText } from './reactbits/BlurText';
 import { useState } from 'react';
 import { MONTHS, marketDaysInMonth } from '../lib/marketDays';
 
@@ -8,8 +9,10 @@ interface CalendarProps {
 export function Calendar({ today }: CalendarProps) {
   const td = new Date(today);
   const [view, setView] = useState({ year: td.getUTCFullYear(), month: td.getUTCMonth() });
+  const [dir, setDir] = useState(0);
 
   function move(delta: number) {
+    setDir(delta);
     setView(({ year, month }) => {
       const next = new Date(Date.UTC(year, month + delta, 1));
       return { year: next.getUTCFullYear(), month: next.getUTCMonth() };
@@ -30,9 +33,9 @@ export function Calendar({ today }: CalendarProps) {
 
   return (
     <section id="calendar">
-      <div className="sec-head"><h2>Calendar</h2></div>
+      <div className="sec-head"><BlurText text="Calendar" /></div>
       <div className="cal-top">
-        <h3 className="cal-month">{MONTHS[month]} {year}</h3>
+        <h3 className="cal-month" key={`${year}-${month}`}>{MONTHS[month]} {year}</h3>
         <div className="cal-nav">
           <button type="button" onClick={() => move(-1)}>Previous month</button>
           <button
@@ -44,7 +47,7 @@ export function Calendar({ today }: CalendarProps) {
           <button type="button" onClick={() => move(1)}>Next month</button>
         </div>
       </div>
-      <div className="cal-grid" role="grid" aria-label="Market day calendar">
+      <div className={dir < 0 ? 'cal-grid cal-in-left' : 'cal-grid cal-in-right'} key={`${year}-${month}`} role="grid" aria-label="Market day calendar">
         {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => (
           <div className="dow" key={d}>{d}</div>
         ))}

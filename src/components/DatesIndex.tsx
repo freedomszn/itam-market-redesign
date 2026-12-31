@@ -1,3 +1,4 @@
+import { BlurText } from './reactbits/BlurText';
 import type { MouseEvent } from 'react';
 import {
   DAY_MS,
@@ -31,7 +32,7 @@ interface DatesIndexProps {
 export function DatesIndex({ days, today, isToday }: DatesIndexProps) {
   return (
     <section id="dates">
-      <div className="sec-head"><h2>Upcoming<br />market days</h2></div>
+      <div className="sec-head"><BlurText text={"Upcoming\nmarket days"} /></div>
       <div>
         {days.map((c, i) => {
           const diffDays = Math.round((c.display - today) / DAY_MS);

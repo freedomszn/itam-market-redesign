@@ -1,3 +1,4 @@
+import { BlurText } from './reactbits/BlurText';
 const CATEGORIES = [
   {
     idx: '01',
@@ -32,7 +33,7 @@ const CATEGORIES = [
 export function Categories() {
   return (
     <section id="categories">
-      <div className="sec-head"><h2>Categories</h2></div>
+      <div className="sec-head"><BlurText text="Categories" /></div>
       {CATEGORIES.map((cat) => (
         <article className="cat" key={cat.idx}>
           <span className="counter idx">{cat.idx}</span>
@@ -40,7 +41,7 @@ export function Categories() {
             <h3>{cat.name}</h3>
             <p>{cat.copy}</p>
           </div>
-          <img src={cat.img} alt={cat.alt} />
+          <div className="cat-img-wrap"><img src={cat.img} alt={cat.alt} /></div>
         </article>
       ))}
     </section>
