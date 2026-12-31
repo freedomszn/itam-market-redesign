@@ -14,7 +14,7 @@ export function Footer({ next, isToday }: FooterProps) {
     <footer>
       <div className="f-top">
         <Link to="/" className="f-brand" aria-label="Itam Market, home">
-          <img src="/logo-cream.png" alt="" />
+          <img src="/logo-green.png" alt="" />
         </Link>
         <button
           type="button"
