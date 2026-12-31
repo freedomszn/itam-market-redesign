@@ -1,4 +1,4 @@
-import { MONTHS, WEEKDAYS } from '../lib/marketDays';
+import { MONTHS, WEEKDAYS, ordinal } from '../lib/marketDays';
 import type { MarketDay } from '../lib/marketDays';
 import { RiArrowUpLine } from '@remixicon/react';
 import { Link, useLocation } from 'react-router-dom';
@@ -30,7 +30,7 @@ export function Footer({ next, isToday }: FooterProps) {
 
       <p className="f-date">
         {isToday ? 'Market day is today' : 'Next market day'},{' '}
-        {WEEKDAYS[nd.getUTCDay()]} {nd.getUTCDate()} {MONTHS[nd.getUTCMonth()]}{' '}
+        {WEEKDAYS[nd.getUTCDay()]} {nd.getUTCDate()}<sup className="ordinal-suffix">{ordinal(nd.getUTCDate())}</sup> {MONTHS[nd.getUTCMonth()]}{' '}
         {nd.getUTCFullYear()}
       </p>
 

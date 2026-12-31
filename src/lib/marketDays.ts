@@ -95,6 +95,22 @@ export function pad(n: number): string {
   return n < 10 ? `0${n}` : `${n}`;
 }
 
+/** Ordinal suffix for a day of the month: 1st, 2nd, 3rd, 5th, 11th, 21st. */
+export function ordinal(day: number): string {
+  const lastTwo = day % 100;
+  if (lastTwo >= 11 && lastTwo <= 13) return 'th';
+  switch (day % 10) {
+    case 1:
+      return 'st';
+    case 2:
+      return 'nd';
+    case 3:
+      return 'rd';
+    default:
+      return 'th';
+  }
+}
+
 export function formatLong(ms: number): string {
   const d = new Date(ms);
   return `${WEEKDAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;

@@ -9,6 +9,7 @@ import {
   lagosToday,
   marketDaysInMonth,
   nextMarketDay,
+  ordinal,
   upcoming,
 } from './marketDays';
 
@@ -109,5 +110,19 @@ describe('calendar and Lagos today', () => {
     // 23:30 UTC on 31 Dec is already 1 Jan in Lagos.
     expect(lagosToday(utc(2026, 11, 31) + 23.5 * 3_600_000)).toBe(utc(2027, 0, 1));
     expect(lagosToday(utc(2026, 11, 31) + 10 * 3_600_000)).toBe(utc(2026, 11, 31));
+  });
+});
+
+describe('ordinal suffix', () => {
+  it('gives st, nd, rd and th in the right places', () => {
+    expect([1, 2, 3, 4, 5, 9, 10].map(ordinal)).toEqual([
+      'st', 'nd', 'rd', 'th', 'th', 'th', 'th',
+    ]);
+  });
+
+  it('keeps 11, 12 and 13 as th, then 21, 22, 23 and 31 turn again', () => {
+    expect([11, 12, 13, 21, 22, 23, 31].map(ordinal)).toEqual([
+      'th', 'th', 'th', 'st', 'nd', 'rd', 'st',
+    ]);
   });
 });

@@ -7,6 +7,7 @@ import {
   countdownText,
   formatLong,
   formatOrbit,
+  ordinal,
   pad,
 } from '../lib/marketDays';
 import type { MarketDay } from '../lib/marketDays';
@@ -168,7 +169,7 @@ export function HeroOrbit({ next, ringDays, isToday, nowMs }: HeroOrbitProps) {
         <div className="centre">
           <p className="today-label">{isToday ? 'Market day is today' : 'Next Market day is'}</p>
           <h1>
-            <span>{WEEKDAYS[nd.getUTCDay()]} {nd.getUTCDate()}</span>
+            <span>{WEEKDAYS[nd.getUTCDay()]} {nd.getUTCDate()}<sup className="ordinal-suffix">{ordinal(nd.getUTCDate())}</sup></span>
             <span>{MONTHS[nd.getUTCMonth()]} {nd.getUTCFullYear()}</span>
           </h1>
           <p
