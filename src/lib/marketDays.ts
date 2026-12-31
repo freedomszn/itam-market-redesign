@@ -179,29 +179,3 @@ export function icsFilename(day: MarketDay): string {
   const d = new Date(day.display);
   return `itam-market-${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}.ics`;
 }
-
-/** ISO date for a market day display date, e.g. 2027-01-05. */
-export function isoDate(ms: number): string {
-  const d = new Date(ms);
-  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
-}
-
-/** Dynamic Get notified route for a specific market day. */
-export function visitPath(day: MarketDay): string {
-  return `/visit/${isoDate(day.display)}`;
-}
-
-/**
- * Parse a /visit/:date param. Returns the market day only when the param is
- * a real calendar date in YYYY-MM-DD form and the market actually holds that
- * day, Sunday shift included: the shifted Monday is valid, the Sunday it
- * moved from is not.
- */
-export function parseMarketDateParam(param: string | undefined): MarketDay | null {
-  if (!param || !/^\d{4}-\d{2}-\d{2}$/.test(param)) return null;
-  const [y, m, d] = param.split('-').map(Number) as [number, number, number];
-  const ms = Date.UTC(y, m - 1, d);
-  if (isoDate(ms) !== param) return null;
-  const candidate = upcoming(1, ms)[0]!;
-  return candidate.display === ms ? candidate : null;
-}

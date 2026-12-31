@@ -8,7 +8,6 @@ import {
   formatLong,
   formatOrbit,
   pad,
-  visitPath,
 } from '../lib/marketDays';
 import type { MarketDay } from '../lib/marketDays';
 import gsap from 'gsap';
@@ -160,7 +159,7 @@ export function HeroOrbit({ next, ringDays, isToday, nowMs }: HeroOrbitProps) {
       <div className="hero-meta">
         <div className="hero-links">
           <Magnet><Link className="u-link" to="/dates">See dates<RiCalendarLine className="ri" size="1.1em" aria-hidden /></Link></Magnet>
-          <Magnet><Link className="u-link" to={visitPath(next)}>Get notified<RiNotification3Line className="ri" size="1.1em" aria-hidden /></Link></Magnet>
+          <Magnet><Link className="u-link" to="/visit">Get notified<RiNotification3Line className="ri" size="1.1em" aria-hidden /></Link></Magnet>
         </div>
       </div>
     </div>

@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { lagosNow, pad, visitPath } from '../lib/marketDays';
-import type { MarketDay } from '../lib/marketDays';
+import { lagosNow, pad } from '../lib/marketDays';
 import { Hamburger } from './reactbits/Hamburger';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 
-export function Header({ nowMs, next }: { nowMs: number; next: MarketDay }) {
-  const { pathname } = useLocation();
+export function Header({ nowMs }: { nowMs: number }) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const timer = useRef<number | undefined>(undefined);
@@ -65,7 +63,7 @@ export function Header({ nowMs, next }: { nowMs: number; next: MarketDay }) {
               <NavLink to="/dates" onClick={closeMenu} className={({isActive}) => isActive ? 'active' : undefined}>Dates</NavLink>
               <NavLink to="/categories" onClick={closeMenu} className={({isActive}) => isActive ? 'active' : undefined}>Categories</NavLink>
               <NavLink to="/how-it-works" onClick={closeMenu} className={({isActive}) => isActive ? 'active' : undefined}>How it works</NavLink>
-              <NavLink to={visitPath(next)} onClick={closeMenu} className={pathname.startsWith('/visit') ? 'active' : undefined}>Get notified</NavLink>
+              <NavLink to="/visit" onClick={closeMenu} className={({isActive}) => isActive ? 'active' : undefined}>Get notified</NavLink>
             </nav>
             <div className="menu-meta">
               <div>Uyo, Akwa Ibom</div>

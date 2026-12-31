@@ -1,4 +1,4 @@
-import { MONTHS, WEEKDAYS, visitPath } from '../lib/marketDays';
+import { MONTHS, WEEKDAYS } from '../lib/marketDays';
 import type { MarketDay } from '../lib/marketDays';
 import { RiArrowUpLine } from '@remixicon/react';
 import { Link } from 'react-router-dom';
@@ -36,7 +36,7 @@ export function Footer({ next, isToday }: FooterProps) {
         <Link to="/dates">Dates</Link>
         <Link to="/categories">Categories</Link>
         <Link to="/how-it-works">How it works</Link>
-        <Link to={visitPath(next)}>Get notified</Link>
+        <Link to="/visit">Get notified</Link>
       </nav>
 
       <p className="f-meta">Itam Market, Uyo</p>
