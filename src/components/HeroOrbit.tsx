@@ -41,6 +41,33 @@ function useSmallScreen(): boolean {
   return small;
 }
 
+/* One rolling digit: a 0-9 column sliding inside a 1em window, so a
+   changed digit rolls quietly into place with no layout shift. */
+function RollingDigit({ digit }: { digit: string }) {
+  return (
+    <span className="cd-digit">
+      <span
+        className="cd-digit-col"
+        style={{ transform: `translateY(-${Number(digit)}em)` }}
+      >
+        {['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].map((n) => (
+          <span key={n} className="cd-digit-cell">{n}</span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
+function CountdownGroup({ value }: { value: number }) {
+  return (
+    <span className="cd-group">
+      {pad(value).split('').map((digit, i) => (
+        <RollingDigit key={i} digit={digit} />
+      ))}
+    </span>
+  );
+}
+
 interface HeroOrbitProps {
   next: MarketDay;
   ringDays: MarketDay[];
@@ -149,10 +176,12 @@ export function HeroOrbit({ next, ringDays, isToday, nowMs }: HeroOrbitProps) {
             role="timer"
             aria-label={countdownText(next, isToday, nowMs)}
           >
-            <span>{pad(cd.d)}</span><span className="cd-sep">:</span>
-            <span>{pad(cd.h)}</span><span className="cd-sep">:</span>
-            <span>{pad(cd.m)}</span><span className="cd-sep">:</span>
-            <span>{pad(cd.s)}</span>
+            <span aria-hidden="true" className="cd-animated">
+              <CountdownGroup value={cd.d} /><span className="cd-sep">:</span>
+              <CountdownGroup value={cd.h} /><span className="cd-sep">:</span>
+              <CountdownGroup value={cd.m} /><span className="cd-sep">:</span>
+              <CountdownGroup value={cd.s} />
+            </span>
           </p>
         </div>
       </div>

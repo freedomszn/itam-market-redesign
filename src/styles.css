@@ -102,12 +102,22 @@ main{padding:0 var(--pad);overflow-x:clip}
 h1{margin:0;font-weight:500;letter-spacing:-.04em;line-height:.98;font-size:9.2cqw}
 h1 span{display:block}
 .countdown-numbers{
-  font-family:"Hanken Grotesk","Inter",sans-serif;
-  color:var(--green);font-weight:500;margin:22px 0 0;
+  font-family:"Nunito","Inter",sans-serif;
+  color:var(--green);font-weight:600;margin:22px 0 0;
   font-size:clamp(13.7px,2.02cqw,20.2px);line-height:1;letter-spacing:.06em;
   font-variant-numeric:tabular-nums;white-space:nowrap;
 }
-.countdown-numbers .cd-sep{color:var(--faint);margin:0 .32em;font-weight:400}
+.cd-animated{display:inline-flex;align-items:center}
+.cd-group{display:inline-flex}
+.cd-digit{display:inline-block;width:.62em;height:1em;overflow:hidden}
+.cd-digit-col{display:flex;flex-direction:column;transition:transform .65s cubic-bezier(.22,1,.36,1);will-change:transform}
+.cd-digit-cell{display:block;height:1em;line-height:1;text-align:center}
+.countdown-numbers .cd-sep{color:var(--faint);margin:0 .32em;font-weight:400;animation:cd-pulse 1s ease-in-out infinite}
+@keyframes cd-pulse{0%,100%{opacity:.4}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  .cd-digit-col{transition:none}
+  .countdown-numbers .cd-sep{animation:none;opacity:1}
+}
 .hero-meta{text-align:center;margin-top:clamp(14px,3vh,36px)}
 .hero-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 36px;margin:6px 0 0;font-size:17px}
 @media(max-width:640px){
