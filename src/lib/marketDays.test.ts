@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ANCHOR_MS,
+  countdownParts,
   countdownText,
   cycleAt,
   formatLong,
@@ -85,6 +86,17 @@ describe('market-is-today', () => {
       'Open now. Opened at 8:00 AM.',
     );
     expect(countdownText(day, false, utc(2026, 11, 31))).toContain('to go');
+  });
+
+  it('countdown parts are numbers only and clamp at zero when open', () => {
+    const day = nextMarketDay(utc(2026, 11, 31));
+    // 31 Dec 2026 00:00 UTC to 5 Jan 2027 07:00 UTC = 5d 7h.
+    expect(countdownParts(day, utc(2026, 11, 31))).toEqual({
+      d: 5, h: 7, m: 0, s: 0, open: false,
+    });
+    expect(countdownParts(day, utc(2027, 0, 5) + 8 * 3_600_000)).toEqual({
+      d: 0, h: 0, m: 0, s: 0, open: true,
+    });
   });
 });
 

@@ -115,6 +115,23 @@ export function opensAtMs(day: MarketDay): number {
   return day.display + 7 * 3_600_000;
 }
 
+/** Numbers-only countdown parts, clamped at zero once the market opens. */
+export function countdownParts(
+  day: MarketDay,
+  nowMs: number,
+): { d: number; h: number; m: number; s: number; open: boolean } {
+  const diff = opensAtMs(day) - nowMs;
+  if (diff <= 0) return { d: 0, h: 0, m: 0, s: 0, open: true };
+  const total = Math.floor(diff / 1000);
+  return {
+    d: Math.floor(total / 86_400),
+    h: Math.floor((total % 86_400) / 3600),
+    m: Math.floor((total % 3600) / 60),
+    s: total % 60,
+    open: false,
+  };
+}
+
 export function countdownText(day: MarketDay, isToday: boolean, nowMs: number): string {
   const diff = opensAtMs(day) - nowMs;
   if (isToday && diff <= 0) return 'Open now. Opened at 8:00 AM.';

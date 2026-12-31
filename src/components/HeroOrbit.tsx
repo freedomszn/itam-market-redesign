@@ -3,6 +3,7 @@ import type { CSSProperties, PointerEvent } from 'react';
 import {
   MONTHS,
   WEEKDAYS,
+  countdownParts,
   countdownText,
   formatLong,
   formatOrbit,
@@ -55,6 +56,7 @@ export function HeroOrbit({ next, ringDays, isToday, nowMs }: HeroOrbitProps) {
   const tweens = useRef<gsap.core.Tween[]>([]);
   const count = small ? 8 : 10;
   const nd = new Date(next.display);
+  const cd = countdownParts(next, nowMs);
 
   function onPointerDown() {
     setPaused(true);
@@ -142,13 +144,19 @@ export function HeroOrbit({ next, ringDays, isToday, nowMs }: HeroOrbitProps) {
             <span>{WEEKDAYS[nd.getUTCDay()]} {nd.getUTCDate()}</span>
             <span>{MONTHS[nd.getUTCMonth()]} {nd.getUTCFullYear()}</span>
           </h1>
-          <p className="next-line">Opens 8:00 AM</p>
+          <p
+            className="countdown-numbers"
+            role="timer"
+            aria-label={countdownText(next, isToday, nowMs)}
+          >
+            <span>{pad(cd.d)}</span><span className="cd-sep">:</span>
+            <span>{pad(cd.h)}</span><span className="cd-sep">:</span>
+            <span>{pad(cd.m)}</span><span className="cd-sep">:</span>
+            <span>{pad(cd.s)}</span>
+          </p>
         </div>
       </div>
       <div className="hero-meta">
-        <p className="countdown" aria-live="off">
-          {countdownText(next, isToday, nowMs)}
-        </p>
         <div className="hero-links">
           <Magnet><Link className="u-link" to="/dates"><RiCalendarLine className="ri" size="1.1em" aria-hidden />See dates</Link></Magnet>
           <Magnet><Link className="u-link" to="/visit"><RiNotification3Line className="ri" size="1.1em" aria-hidden />Get notified</Link></Magnet>

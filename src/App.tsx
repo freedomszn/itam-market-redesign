@@ -43,7 +43,7 @@ export default function App() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
       gsap.utils
-        .toArray<HTMLElement>('.date-row, .cat, .seq li, .cal-grid, .remind-grid, footer .f-date, footer .f-cols > div')
+        .toArray<HTMLElement>('.date-row, .cat, .seq li, .cal-grid, .remind-grid, footer .f-date')
         .forEach((el) => {
           gsap.from(el, {
             opacity: 0,
