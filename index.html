@@ -275,7 +275,7 @@
     <div class="stage" id="stage">
       <div class="ring" id="ring"></div>
       <div class="centre">
-        <p class="today-label" id="centreLabel">Next Itam Market day</p>
+        <p class="today-label" id="centreLabel">Next Market day</p>
         <h1 id="centreDate"><span>Tuesday 5</span><span>January 2027</span></h1>
         <p class="next-line" id="centreSub">Opens 8:00 AM</p>
       </div>
@@ -488,7 +488,7 @@
   var td = new Date(today);
   var nd = new Date(next.display);
 
-  document.getElementById("centreLabel").textContent = isToday ? "Market day is today" : "Next Itam Market day";
+  document.getElementById("centreLabel").textContent = isToday ? "Market day is today" : "Next Market day";
   document.getElementById("centreDate").innerHTML =
     "<span>" + WEEKDAYS[nd.getUTCDay()] + " " + nd.getUTCDate() + "</span><span>" +
     MONTHS[nd.getUTCMonth()] + " " + nd.getUTCFullYear() + "</span>";
