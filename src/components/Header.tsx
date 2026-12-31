@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { lagosNow, pad } from '../lib/marketDays';
-import { RiCloseLine, RiMenuLine } from '@remixicon/react';
+import { Hamburger } from './reactbits/Hamburger';
 
 export function Header({ nowMs }: { nowMs: number }) {
   const [open, setOpen] = useState(false);
@@ -28,6 +28,15 @@ export function Header({ nowMs }: { nowMs: number }) {
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
+  useEffect(() => {
+    if (!open) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') closeMenu();
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
   return (
     <header>
       <div className="bar">
@@ -37,12 +46,12 @@ export function Header({ nowMs }: { nowMs: number }) {
         <button
           id="menuBtn"
           type="button"
+          aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="menu"
           onClick={toggleMenu}
         >
-          {open ? <RiCloseLine className="ri" size="1.15em" aria-hidden /> : <RiMenuLine className="ri" size="1.15em" aria-hidden />}
-          {open ? 'Close' : 'Menu'}
+          <Hamburger open={open} />
         </button>
       </div>
       <div className={open ? 'menu open' : 'menu'} id="menu" hidden={!mounted}>
