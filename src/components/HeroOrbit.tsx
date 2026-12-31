@@ -139,7 +139,7 @@ export function HeroOrbit({ next, ringDays, isToday, nowMs }: HeroOrbitProps) {
           ))}
         </div>
         <div className="centre">
-          <p className="today-label">{isToday ? 'Market day is today' : 'Next Market day'}</p>
+          <p className="today-label">{isToday ? 'Market day is today' : 'Next Market day is'}</p>
           <h1>
             <span>{WEEKDAYS[nd.getUTCDay()]} {nd.getUTCDate()}</span>
             <span>{MONTHS[nd.getUTCMonth()]} {nd.getUTCFullYear()}</span>
