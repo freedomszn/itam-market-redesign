@@ -101,7 +101,6 @@ main{padding:0 var(--pad);overflow-x:clip}
 .today-label{color:var(--grey);font-size:clamp(11.3px,1.78cqw,13.8px);margin:0 0 14px}
 h1{margin:0;font-weight:500;letter-spacing:-.04em;line-height:.98;font-size:9.2cqw}
 h1 span{display:block}
-h1 span:first-child{font-size:.975em}
 h1 span:last-child{transform:scaleX(1.1);transform-origin:center}
 /* ordinal suffix: normal size, same line as the date */
 .ordinal-suffix{font-size:1em;font-weight:500;vertical-align:baseline}
