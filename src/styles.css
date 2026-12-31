@@ -99,7 +99,7 @@ main{padding:0 var(--pad);overflow-x:clip}
   text-align:center;padding:0 17%;
 }
 .today-label{color:var(--grey);font-size:clamp(11.3px,1.78cqw,13.8px);margin:0 0 14px}
-h1{margin:0;font-weight:500;letter-spacing:-.04em;line-height:.98;font-size:9.2cqw}
+h1{margin:0;font-weight:500;letter-spacing:-.04em;line-height:.98;font-size:8.28cqw}
 h1 span{display:block}
 h1 span:last-child{letter-spacing:.02em}
 /* ordinal suffix: normal size, same line as the date */
@@ -129,7 +129,7 @@ h1 span:last-child{letter-spacing:.02em}
   .orbit-item{--item:min(42px,12.5cqw);--r:calc(50cqw - 38px)}
   .orbit-label{font-size:11px;gap:5px}
   .centre{padding:0 18%}
-  h1{font-size:8.4cqw}
+  h1{font-size:7.56cqw}
   .today-label{margin-bottom:10px}
   .countdown-numbers{margin-top:16px;font-size:12.2px;letter-spacing:.04em}
 }
