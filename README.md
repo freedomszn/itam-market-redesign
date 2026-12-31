@@ -4,7 +4,7 @@ Redesign preview for Itam Market, which tracks when the next Itam market day is.
 
 ## Opener
 
-Today's date held still and huge in the centre. The next market days revolve slowly around it, each one a small market photo with its date. Nearest market day is larger, in deep green. Eight revolve on desktop, six on phones. The ring pauses on hover, touch and focus, and stays still for reduced motion.
+The next market date held still and huge in the centre. The market days after it revolve slowly around it, each one a small market photo with its date. Eight revolve on desktop, six on phones. Today's date does not appear in the hero. The ring pauses on hover, touch and focus, and stays still for reduced motion.
 
 ## Design system
 

@@ -66,7 +66,7 @@
   }
   main{padding:0 var(--pad)}
 
-  /* opener: today held still, market days revolving around it */
+  /* opener: next market date held still, following market days revolving around it */
   .hero{
     min-height:calc(100svh - 65px);
     display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -87,7 +87,6 @@
     transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(-1 * var(--r))) rotate(calc(-1 * var(--a)));
     text-decoration:none;
   }
-  .orbit-item.nearest{width:calc(var(--item) * 1.22)}
   .orbit-card{display:block;animation:counter-revolve 84s linear infinite}
   .orbit-card img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:saturate(.85) contrast(1.02)}
   .orbit-label{
@@ -95,7 +94,6 @@
     margin-top:7px;font-size:clamp(11px,2.1cqw,15px);font-weight:500;letter-spacing:-.01em;
   }
   .orbit-label .counter{font-size:1.05em}
-  .orbit-item.nearest .orbit-label,.orbit-item.nearest .orbit-label .counter{color:var(--green)}
   .stage:hover .ring,.stage:focus-within .ring,.stage.paused .ring,
   .stage:hover .orbit-card,.stage:focus-within .orbit-card,.stage.paused .orbit-card{animation-play-state:paused}
   .centre{
@@ -271,9 +269,9 @@
     <div class="stage" id="stage">
       <div class="ring" id="ring"></div>
       <div class="centre">
-        <p class="today-label" id="todayLabel">Today, Thursday</p>
-        <h1 id="todayDate"><span>31 December</span><span>2026</span></h1>
-        <p class="next-line" id="nextLine">Next market <strong>Tuesday 5 January 2027</strong>, opens 8:00 AM</p>
+        <p class="today-label" id="centreLabel">Next Itam Market day</p>
+        <h1 id="centreDate"><span>Tuesday 5</span><span>January 2027</span></h1>
+        <p class="next-line" id="centreSub">Opens 8:00 AM</p>
       </div>
     </div>
     <div class="hero-meta">
@@ -474,19 +472,19 @@
   }
   function pad(n){ return (n < 10 ? "0" : "") + n; }
 
-  var list = upcoming(8);
+  var list = upcoming(9);
   var next = list[0];
+  var ringDays = list.slice(1); /* centre is the nearest day; ring shows the days after it */
   var today = lagosToday();
   var isToday = next.display === today;
   var td = new Date(today);
   var nd = new Date(next.display);
 
-  document.getElementById("todayLabel").textContent = "Today, " + WEEKDAYS[td.getUTCDay()];
-  document.getElementById("todayDate").innerHTML =
-    "<span>" + td.getUTCDate() + " " + MONTHS[td.getUTCMonth()] + "</span><span>" + td.getUTCFullYear() + "</span>";
-  document.getElementById("nextLine").innerHTML = isToday
-    ? "Market day is <strong>today</strong>, opens 8:00 AM"
-    : "Next market <strong>" + fmtLong(next.display) + "</strong>, opens 8:00 AM";
+  document.getElementById("centreLabel").textContent = isToday ? "Market day is today" : "Next Itam Market day";
+  document.getElementById("centreDate").innerHTML =
+    "<span>" + WEEKDAYS[nd.getUTCDay()] + " " + nd.getUTCDate() + "</span><span>" +
+    MONTHS[nd.getUTCMonth()] + " " + nd.getUTCFullYear() + "</span>";
+  document.getElementById("centreSub").textContent = "Opens 8:00 AM";
 
   document.getElementById("footerDate").innerHTML =
     WEEKDAYS[nd.getUTCDay()] + "<br />" + nd.getUTCDate() + " " + MONTHS[nd.getUTCMonth()] + " " + nd.getUTCFullYear();
@@ -497,9 +495,9 @@
   function buildOrbit(){
     var count = smallScreen.matches ? 6 : 8;
     ring.innerHTML = "";
-    list.slice(0, count).forEach(function(c, i){
+    ringDays.slice(0, count).forEach(function(c, i){
       var a = document.createElement("a");
-      a.className = "orbit-item" + (i === 0 ? " nearest" : "");
+      a.className = "orbit-item";
       a.href = "#dates";
       a.style.setProperty("--a", (-90 + i * 360 / count) + "deg");
       a.setAttribute("aria-label", "Market day " + fmtLong(c.display) + ", see upcoming dates");
@@ -533,7 +531,7 @@
     var diff = target - Date.now();
     var cd = document.getElementById("countdown");
     if (isToday && diff <= 0){
-      cd.textContent = "Market day is today. It opened at 8:00 AM.";
+      cd.textContent = "Open now. Opened at 8:00 AM.";
     } else if (diff > 0){
       var s = Math.floor(diff / 1000);
       var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600),
@@ -589,7 +587,7 @@
     ].join("\r\n");
   }
   var listEl = document.getElementById("dateList");
-  list.forEach(function(c, i){
+  list.slice(0, 8).forEach(function(c, i){
     var diffDays = Math.round((c.display - today) / DAY);
     var when = diffDays === 0 ? "Today" : diffDays === 1 ? "Tomorrow" : "In " + diffDays + " days";
     var meta = (i === 0 ? '<span class="next-tag">' + (isToday ? "Today" : "Next") + "</span> · " : "") +
